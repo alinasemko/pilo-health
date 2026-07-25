@@ -1,0 +1,107 @@
+3. Add feedback loop after routine completion
+Goal
+
+Help the app learn what works.
+
+Right now users complete routine steps, but the app should also ask:
+
+did your hair feel softer?
+was your scalp less oily?
+was frizz improved?
+
+This is one of the biggest retention features.
+
+Database: create routine_feedback table
+
+Fields:
+
+id
+userId
+date
+softness
+oiliness
+frizz
+itchiness
+overallSatisfaction
+notes
+
+Use simple 1–5 ratings or yes/no.
+
+Backend route
+POST /api/feedback
+app.post("/api/feedback", (req, res) => {
+  const { userId, softness, oiliness, frizz, itchiness, overallSatisfaction } = req.body;
+
+  res.json({
+    success: true,
+    message: "Feedback saved successfully",
+  });
+});
+Frontend
+
+After users complete weekly routine:
+
+show a small modal or screen:
+“How did your hair feel this week?”
+
+Keep it very fast.
+
+This helps:
+
+retention
+future recommendations
+perceived intelligence
+4. Add Hair Score breakdown
+Goal
+
+Make the score feel trustworthy and informative.
+
+Instead of just:
+
+Hair Score: 72
+
+Show:
+
+Scalp Health: 68
+Hydration: 75
+Damage: 61
+Consistency: 80
+Backend: update score calculation
+
+Create a function like:
+
+function calculateDetailedHairScore({ scalpResult, endsResult, routineCompletionRate }) {
+  let scalpHealth = 80;
+  let hydration = 80;
+  let damage = 80;
+  let consistency = routineCompletionRate || 70;
+
+  if (scalpResult === "oily") scalpHealth -= 10;
+  if (scalpResult === "dry") scalpHealth -= 10;
+  if (scalpResult === "flaky") scalpHealth -= 18;
+
+  if (endsResult === "dry") hydration -= 12;
+  if (endsResult === "damaged") damage -= 18;
+
+  const overall = Math.round((scalpHealth + hydration + damage + consistency) / 4);
+
+  return {
+    overall,
+    scalpHealth,
+    hydration,
+    damage,
+    consistency,
+  };
+}
+Frontend
+
+On dashboard and progress pages, show the breakdown in cards or a segmented ring.
+
+This makes the app feel much more Oura/Whoop-like.
+
+5. Add dynamic Hair Forecast
+Goal
+
+Use weather + routine adherence + last scan to predict what may happen next.
+
+This is a strong daily hook.
