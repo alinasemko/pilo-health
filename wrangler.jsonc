@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pilo-health",
+  "compatibility_date": "2026-07-25",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "mockup-sandbox"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
